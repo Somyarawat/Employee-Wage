@@ -1,13 +1,15 @@
-// UC3 - Refactor the code to write a function to get work hours
+// UC4 - Calculate Wages for a Month assuming 20 Working Days
 
 const IS_PART_TIME = 1;
 const IS_FULL_TIME = 2;
 
 const PART_TIME_HOURS = 4;
 const FULL_TIME_HOURS = 8;
-const WAGE_PER_HOUR = 20;
 
-// Function to return working hours
+const EMP_RATE_PER_HOUR = 20;
+const NUM_OF_WORKING_DAYS = 20;
+
+// Function to get employee working hours
 function getWorkingHours(empCheck) {
 
     switch (empCheck) {
@@ -23,25 +25,28 @@ function getWorkingHours(empCheck) {
     }
 }
 
-// Generate Employee Check
-let empCheck = Math.floor(Math.random() * 3);
+let totalEmpHours = 0;
 
-// Get Employee Working Hours using Function
-let empHours = getWorkingHours(empCheck);
+// Calculate working hours for 20 days
+for (let day = 1; day <= NUM_OF_WORKING_DAYS; day++) {
 
-// Calculate Daily Wage
-let empWage = empHours * WAGE_PER_HOUR;
+    let empCheck = Math.floor(Math.random() * 3);
 
-// Display Result
-console.log("Employee Check : " + empCheck);
+    let empHours = getWorkingHours(empCheck);
 
-if (empHours == 0) {
-    console.log("Employee is Absent");
-} else if (empHours == PART_TIME_HOURS) {
-    console.log("Employee is Part Time");
-} else {
-    console.log("Employee is Full Time");
+    totalEmpHours += empHours;
+
+    console.log(
+        "Day " + day +
+        " | Working Hours : " + empHours +
+        " | Daily Wage : $" + (empHours * EMP_RATE_PER_HOUR)
+    );
 }
 
-console.log("Employee Hours : " + empHours);
-console.log("Daily Wage : $" + empWage);
+// Calculate Monthly Wage
+let totalEmpWage = totalEmpHours * EMP_RATE_PER_HOUR;
+
+console.log("\n========== Monthly Wage ==========");
+console.log("Total Working Days : " + NUM_OF_WORKING_DAYS);
+console.log("Total Working Hours : " + totalEmpHours);
+console.log("Total Monthly Wage : $" + totalEmpWage);
